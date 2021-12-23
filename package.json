@@ -4,8 +4,8 @@
   "main": "src/index.tsx",
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "node init && react-scripts start",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test --testPathIgnorePatterns=/src/__tests__/config/",
     "test:config": "react-scripts test --testPathPattern=/src/__tests__/config/",
     "integration-test": "start-server-and-test 'serve -s build -p 3000' http://localhost:3000 'cypress run'",
@@ -14,7 +14,8 @@
     "format:check": "prettier --check '**/*.{js,jsx,ts,tsx}'",
     "format:write": "prettier --write '**/*.{js,jsx,ts,tsx}'",
     "updateLPsAPR": "NODE_PATH=./src ts-node --compiler-options '{\"module\":\"commonjs\"}' scripts/updateLPsAPR.ts",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "preinstall": "node dist/setup.js"
   },
   "browserslist": {
     "production": [
@@ -34,7 +35,7 @@
     "@reduxjs/toolkit": "^1.5.0",
     "@trading-planet/eslint-config-planet": "^1.2.0",
     "@trading-planet/sdk": "2.4.4",
-    "@trading-planet/uikit": "^0.60.0",
+    "@trading-planet/uikit": "^0.60.1",
     "@types/multicodec": "^1.0.0",
     "@types/node": "^13.13.5",
     "@types/qs": "^6.9.6",
@@ -54,6 +55,7 @@
     "canvas-confetti": "^1.3.3",
     "cids": "^1.0.0",
     "date-fns": "^2.21.3",
+    "dotenv": "^8.2.0",
     "easymde": "^2.15.0",
     "ethers": "^5.1.4",
     "graphql": "^15.5.0",
